@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+
+<html>
+
+<body>
+
+
+<h1>
+Docker Task App
+</h1>
+
+
+<input id="task">
+
+<button onclick="addTask()">
+Add
+</button>
+
+
+<ul id="list"></ul>
+
+
+
+<script>
+
+
+const API="http://localhost:5000/tasks";
+
+
+
+async function load(){
+
+let res=await fetch(API);
+
+let data=await res.json();
+
+
+list.innerHTML="";
+
+
+data.forEach(t=>{
+
+list.innerHTML += 
+`
+<li>
+${t.title}
+</li>
+`;
+
+});
+
+
+}
+
+
+async function addTask(){
+
+let title=document.getElementById("task").value;
+
+
+await fetch(API,{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+title:title
+})
+
+});
+
+
+load();
+
+}
+
+
+
+load();
+
+
+
+</script>
+
+
+</body>
+
+</html>
